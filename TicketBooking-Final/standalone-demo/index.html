@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking - Standalone Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="app-container">
+        <h1>Exclusive Events Ticket Booking</h1>
+
+        <div class="geo-section" id="geoSection" style="margin-bottom: 4rem;">
+            <h2 style="display: flex; alignItems: center; gap: 0.5rem; color: var(--accent);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                   <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Smart Recommendations Nearby
+            </h2>
+            <div id="geoStatus" style="color: var(--text-secondary); margin-bottom: 1rem;">Finding events near you in India...</div>
+            <div class="event-grid" id="geoEventsGrid" style="display: none;">
+                <!-- Geo Events Injected Here -->
+            </div>
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 3rem 0;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+            <h2>Browse Events</h2>
+            <select id="locationSelector" class="form-control" style="width: auto; background: var(--panel-bg); cursor: pointer;" onchange="filterByLocation()">
+                <option value="ALL">All of India</option>
+                <optgroup label="Tamil Nadu">
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Madurai">Madurai</option>
+                    <option value="Trichy">Trichy</option>
+                </optgroup>
+                <optgroup label="Maharashtra">
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Pune">Pune</option>
+                </optgroup>
+                <optgroup label="Karnataka">
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Mysore">Mysore</option>
+                </optgroup>
+                <optgroup label="Delhi">
+                    <option value="New Delhi">New Delhi</option>
+                </optgroup>
+            </select>
+        </div>
+        <h2>All India Events</h2>
+        <div class="event-grid" id="allEventsGrid">
+            <!-- All Events Injected Here -->
+        </div>
+
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 3rem 0;">
+
+        <div id="myBookingsSection" style="display: none; margin-bottom: 4rem;">
+            <h2>My Booked Tickets</h2>
+            <div class="event-grid" id="myBookingsGrid">
+                <!-- Booked events will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal" style="display: none;">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalEventTitle">Book Tickets</h2>
+            <div id="bookingResult" class="success-message" style="display: none;">Booking confirmed successfully!</div>
+            
+            <form id="bookingForm" onsubmit="handleBook(event)">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" id="userName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="userEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Number of Tickets</label>
+                    <input type="number" id="ticketCount" min="1" class="form-control" value="1" required onchange="updateTotal()">
+                </div>
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span>Total Price:</span>
+                        <span style="font-weight: bold; color: var(--accent);" id="totalPrice">₹0.00</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn" id="confirmBtn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
